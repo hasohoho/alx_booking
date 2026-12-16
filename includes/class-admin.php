@@ -488,6 +488,18 @@ final class ALXB_Admin {
 					<tr><th>Page de réservation</th><td><?php wp_dropdown_pages( array( 'name' => 'booking_page', 'selected' => (int) $s['booking_page'], 'show_option_none' => '—' ) ); ?> <p class="description">Page où se trouve ce calendrier : lien « Choisir un autre créneau » des e-mails.</p></td></tr>
 				</table>
 
+				<h2>Apparence</h2>
+				<table class="form-table">
+					<tr><th><label for="alxb-theme">Style</label></th><td>
+						<select id="alxb-theme" name="theme">
+							<?php foreach ( ALXB_Front::themes() as $key => $theme ) : ?>
+								<option value="<?php echo esc_attr( $key ); ?>" <?php selected( ALXB_Front::resolve_theme( '', $s ), $key ); ?>><?php echo esc_html( $theme['label'] ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<p class="description">Style appliqué partout où ce calendrier est inséré. Pour un affichage particulier sur une page : <code>[alx_booking id="<?php echo (int) ( $id ?: 1 ); ?>" theme="alxcomm"]</code>.</p>
+					</td></tr>
+				</table>
+
 				<h2>Google Agenda</h2>
 				<table class="form-table">
 					<tr><th>Identifiant de l'agenda</th><td><input class="regular-text" name="calendar_id" value="<?php echo esc_attr( $s['calendar_id'] ); ?>" placeholder="adresse@gmail.com"><p class="description">Pour l'agenda principal : l'adresse Gmail. Sinon : Paramètres de l'agenda › Intégrer l'agenda › ID de l'agenda. La clé du compte de service est commune : <a href="<?php echo esc_url( self::page_url() ); ?>">Calendriers</a>.</p></td></tr>
@@ -579,6 +591,7 @@ final class ALXB_Admin {
 			'notify_email' => sanitize_email( $in['notify_email'] ?? '' ),
 			'booking_page' => absint( $in['booking_page'] ?? 0 ),
 			'calendar_id'  => trim( sanitize_text_field( $in['calendar_id'] ?? '' ) ),
+			'theme'        => ALXB_Front::resolve_theme( sanitize_key( $in['theme'] ?? '' ), array() ),
 		) );
 		ALXB_Availability::flush_cache();
 

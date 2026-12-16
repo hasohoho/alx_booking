@@ -1,0 +1,148 @@
+/*
+ * Style « ALXCOMM » — maquette sitealx.alxcomm.fr/#rdv.
+ * Chargé après style.css, uniquement quand un calendrier l'utilise.
+ * Police : Averta CY (déclarée par le thème du site ALXCOMM ; repli sur la police système ailleurs).
+ */
+.alxb--theme-alxcomm {
+	--alxb-ink: #161C27;
+	--alxb-primary: #6043EF;
+	--alxb-primary-ink: #4B2FD9;
+	--alxb-accent: #6043EF;
+	--alxb-accent-hover: #4B2FD9;
+	--alxb-accent-disabled: #A99BF7;
+	--alxb-border: #E7ECEE;
+	--alxb-field-border: #D5DBE1;
+	--alxb-muted: #45505F;
+	--alxb-disabled: #A3ACB9;
+	--alxb-surface: #FFFFFF;
+	--alxb-soft: #EFECFE;
+	--alxb-focus: #6043EF;
+	--alxb-ring: rgba(96, 67, 239, .22);
+	--alxb-radius: 28px;
+	--alxb-shadow: 0 30px 60px -40px rgba(19, 23, 32, .4);
+	--alxb-font: 'Averta CY', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--alxb-font-title: var(--alxb-font);
+	--alxb-font-done: var(--alxb-font);
+	--alxb-ease: cubic-bezier(.2, .7, .2, 1);
+	font-family: var(--alxb-font);
+	-webkit-font-smoothing: antialiased;
+}
+.alxb--theme-alxcomm :focus-visible { outline: 3px solid var(--alxb-focus); outline-offset: 3px; }
+
+/* Carte : trois colonnes séparées par un filet (le fond gris apparaît dans l'espace de 1 px) */
+.alxb--theme-alxcomm .alxb__widget {
+	padding: 0; gap: 1px;
+	background: var(--alxb-border);
+	border: 1px solid var(--alxb-border);
+	border-radius: var(--alxb-radius);
+	box-shadow: var(--alxb-shadow);
+	overflow: hidden;
+	animation: alxb-rise .5s var(--alxb-ease) both;
+}
+.alxb--theme-alxcomm .alxb__col { flex: 1 1 300px; background: var(--alxb-surface); padding: 32px; gap: 10px; }
+
+/* Titres d'étape */
+.alxb--theme-alxcomm .alxb__step {
+	margin: 0 0 8px; font-size: 13px; font-weight: 700;
+	letter-spacing: .08em; text-transform: uppercase; color: var(--alxb-primary);
+}
+.alxb--theme-alxcomm .alxb__step--sub { margin-top: 18px; color: var(--alxb-muted); }
+
+/* Lieux : pastilles */
+.alxb--theme-alxcomm .alxb__row { gap: 8px; }
+.alxb--theme-alxcomm .alxb-opt {
+	border: 1.5px solid var(--alxb-border); border-radius: 999px;
+	padding: 11px 16px; font-weight: 600;
+	transition: background-color .18s, border-color .18s, color .18s, transform .18s var(--alxb-ease);
+}
+.alxb--theme-alxcomm .alxb-opt:hover { border-color: var(--alxb-primary); }
+.alxb--theme-alxcomm .alxb-opt:active { transform: scale(.97); }
+.alxb--theme-alxcomm .alxb-opt[aria-pressed="true"] { background: var(--alxb-primary); border-color: var(--alxb-primary); color: #fff; }
+
+/* Types de rendez-vous : cartes, sélection en lilas */
+.alxb--theme-alxcomm .alxb-opt--col { border-radius: 16px; padding: 14px 16px; gap: 2px; }
+.alxb--theme-alxcomm .alxb-opt--col .alxb-opt__detail { font-size: 14px; color: var(--alxb-muted); }
+.alxb--theme-alxcomm .alxb-opt--col[aria-pressed="true"] { background: var(--alxb-soft); border-color: var(--alxb-primary); color: var(--alxb-ink); }
+
+/* Calendrier */
+.alxb--theme-alxcomm .alxb-cal__head { margin-bottom: 2px; }
+.alxb--theme-alxcomm .alxb-cal__month { font-weight: 700; font-size: 20px; }
+.alxb--theme-alxcomm .alxb-cal__nav { border-radius: 50%; border-color: var(--alxb-border); transition: border-color .18s, color .18s; }
+.alxb--theme-alxcomm .alxb-cal__nav:hover:not(:disabled) { border-color: var(--alxb-primary); color: var(--alxb-primary); }
+.alxb--theme-alxcomm .alxb-cal__weekdays { font-size: 12px; gap: 4px; }
+.alxb--theme-alxcomm .alxb-cal__grid { gap: 4px; min-height: 0; }
+.alxb--theme-alxcomm .alxb-day {
+	aspect-ratio: 1; min-height: 40px;
+	border: 0; border-radius: 50%;
+	background: var(--alxb-soft); color: var(--alxb-primary-ink);
+	font-size: 14px; font-weight: 600;
+	transition: background-color .18s, color .18s, transform .18s var(--alxb-ease), box-shadow .18s;
+}
+.alxb--theme-alxcomm .alxb-day:not(:disabled):hover { transform: scale(1.08); }
+.alxb--theme-alxcomm .alxb-day:disabled { background: transparent; color: var(--alxb-disabled); font-weight: 400; }
+.alxb--theme-alxcomm .alxb-day[aria-pressed="true"] { background: var(--alxb-primary); color: #fff; box-shadow: 0 8px 18px -8px var(--alxb-primary); }
+.alxb--theme-alxcomm .alxb-cal__status { font-size: 13px; }
+
+/* Horaires */
+.alxb--theme-alxcomm .alxb__hint { font-weight: 400; font-size: 15px; color: var(--alxb-muted); }
+.alxb--theme-alxcomm .alxb__day { font-weight: 600; }
+.alxb--theme-alxcomm .alxb__slots-wrap { gap: 10px; }
+.alxb--theme-alxcomm .alxb__slots { grid-template-columns: repeat(3, minmax(0, 1fr)); animation: alxb-pop .3s var(--alxb-ease) both; }
+.alxb--theme-alxcomm .alxb-slot {
+	border: 1.5px solid var(--alxb-border); border-radius: 12px;
+	font-size: 14px; font-weight: 600;
+	transition: background-color .18s, border-color .18s, color .18s, transform .18s var(--alxb-ease);
+}
+.alxb--theme-alxcomm .alxb-slot:hover { background: var(--alxb-surface); border-color: var(--alxb-primary); }
+.alxb--theme-alxcomm .alxb-slot:active { transform: scale(.97); }
+.alxb--theme-alxcomm .alxb-slot[aria-pressed="true"] { background: var(--alxb-primary); border-color: var(--alxb-primary); color: #fff; }
+
+/* Champs */
+.alxb--theme-alxcomm .alxb__fields { gap: 10px; margin-top: 6px; }
+.alxb--theme-alxcomm .alxb-field label { font-weight: 600; }
+.alxb--theme-alxcomm .alxb-fld {
+	min-height: 46px; padding: 12px 14px;
+	border: 1px solid var(--alxb-field-border); border-radius: 12px;
+	transition: border-color .18s, box-shadow .18s;
+}
+.alxb--theme-alxcomm .alxb-fld:focus { outline: none; border-color: var(--alxb-primary); box-shadow: 0 0 0 3px var(--alxb-ring); }
+.alxb--theme-alxcomm .alxb-consent { font-size: 12px; color: var(--alxb-muted); }
+.alxb--theme-alxcomm .alxb__recap { font-size: 13px; color: var(--alxb-muted); }
+
+/* Bouton d'envoi : pilule pleine largeur */
+.alxb--theme-alxcomm .alxb-btn { border-radius: 999px; font-weight: 700; letter-spacing: 0; transition: background-color .2s, transform .2s var(--alxb-ease), box-shadow .2s, border-color .2s; }
+.alxb--theme-alxcomm .alxb-btn--accent { width: 100%; margin-top: auto; background: var(--alxb-accent); color: #fff; }
+.alxb--theme-alxcomm .alxb-btn--accent:hover:not(:disabled) { background: var(--alxb-accent-hover); transform: translateY(-2px); box-shadow: 0 14px 28px -14px var(--alxb-primary); }
+.alxb--theme-alxcomm .alxb-btn--accent:disabled { opacity: 1; background: var(--alxb-accent-disabled); }
+.alxb--theme-alxcomm .alxb-btn.is-loading::after { border-color: #fff; border-right-color: transparent; }
+
+/* Confirmation */
+.alxb--theme-alxcomm .alxb__done {
+	align-items: center; text-align: center; gap: 0;
+	padding: 56px 40px;
+	background: var(--alxb-surface);
+	border: 1px solid var(--alxb-border); border-radius: var(--alxb-radius);
+	box-shadow: var(--alxb-shadow);
+	animation: alxb-pop .35s var(--alxb-ease) both;
+}
+.alxb--theme-alxcomm .alxb__done::before {
+	content: ""; width: 64px; height: 64px; border-radius: 50%;
+	background: var(--alxb-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236043EF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 30px no-repeat;
+}
+.alxb--theme-alxcomm .alxb__done-title { margin: 20px 0 10px; font-size: 32px; font-weight: 800; letter-spacing: -.01em; }
+.alxb--theme-alxcomm .alxb__done-recap { font-size: 16px; font-weight: 600; }
+.alxb--theme-alxcomm .alxb__done-text { margin-top: 6px; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--alxb-muted); max-width: 520px; }
+.alxb--theme-alxcomm .alxb-btn--line { margin-top: 28px; min-height: 48px; padding: 0 22px; font-weight: 600; border-color: var(--alxb-border); }
+.alxb--theme-alxcomm .alxb-btn--line:hover { background: transparent; color: var(--alxb-ink); border-color: var(--alxb-primary); }
+
+@keyframes alxb-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes alxb-pop { from { opacity: 0; transform: scale(.96); } }
+
+@media (max-width: 640px) {
+	.alxb--theme-alxcomm .alxb__widget { padding: 0; }
+	.alxb--theme-alxcomm .alxb__col { padding: 24px; }
+	.alxb--theme-alxcomm .alxb__done { padding: 40px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.alxb--theme-alxcomm .alxb__widget, .alxb--theme-alxcomm .alxb__slots, .alxb--theme-alxcomm .alxb__done { animation: none; }
+}

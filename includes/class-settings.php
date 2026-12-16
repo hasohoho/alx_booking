@@ -70,6 +70,7 @@ final class ALXB_Settings {
 			'pro_name'     => get_bloginfo( 'name' ),
 			'booking_page' => 0,   // page « Choisir un autre créneau » des e-mails.
 			'calendar_id'  => '',  // identifiant Google Agenda.
+			'theme'        => 'charlene', // style d'affichage (ALXB_Front::themes()).
 		);
 	}
 

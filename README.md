@@ -35,7 +35,48 @@ Congés, rendez-vous perso, chantiers : Charlène les bloque **dans Google Agend
 
 1. Copier `alx-booking/` dans `wp-content/plugins/` puis activer.
 2. **Rendez-vous › Calendriers** : modifier le calendrier n°1 (types, durées, lieux, horaires, règles, e-mails), ou en ajouter d'autres.
-3. Insérer le calendrier sur une page avec son shortcode, ou avec le bloc **Réservation de rendez-vous** (choix du calendrier dans la barre latérale), puis choisir cette page dans « Page de réservation » du calendrier.
+3. Insérer le calendrier sur une page depuis Gutenberg (voir ci-dessous), puis choisir cette page dans « Page de réservation » du calendrier.
+
+## Insertion dans Gutenberg : le shortcode
+
+Dans l'éditeur : **+ › Code court** (bloc « Shortcode »), puis coller le shortcode du calendrier, affiché dans **Rendez-vous › Calendriers** :
+
+```
+[alx_booking id="2"]                   calendrier n°2, avec le style choisi dans ses réglages
+[alx_booking id="2" theme="alxcomm"]   même calendrier, style forcé pour cette page
+[alx_booking]                          calendrier par défaut (le plus ancien)
+```
+
+Le bloc **Réservation de rendez-vous** fait la même chose avec deux menus dans la barre latérale (calendrier et style). Il affiche le shortcode équivalent.
+
+## Style par client
+
+Chaque calendrier a un réglage **Apparence › Style** (Rendez-vous › Calendriers › Modifier). Styles fournis :
+
+| Clé | Style |
+|---|---|
+| `charlene` | Les Intérieurs de Charlène : angles droits, olive et or (style par défaut, inchangé) |
+| `alxcomm` | Maquette ALXCOMM (`sitealx.alxcomm.fr/#rdv`) : carte arrondie à 28 px, violet `#6043EF`, jours en pastilles, police Averta CY |
+
+Priorité : attribut `theme` du shortcode ou du bloc, puis style du calendrier, puis `charlene`. Une clé inconnue se rabat sur le style du calendrier, sans erreur.
+
+Chaque style est une classe `.alxb--theme-<clé>` posée sur le calendrier, avec sa feuille `blocks/calendrier/themes/<clé>.css` chargée après `style.css`, et uniquement sur les pages qui l'utilisent. L'éditeur charge toutes les feuilles pour que l'aperçu soit fidèle.
+
+**Ajouter le style d'un nouveau client** sans toucher à l'extension, depuis le thème enfant du site :
+
+```php
+add_filter( 'alxb_themes', function ( $themes ) {
+	$themes['dupont'] = array(
+		'label' => 'Dupont Menuiserie',
+		'css'   => get_stylesheet_directory_uri() . '/alx-booking-dupont.css',
+	);
+	return $themes;
+} );
+```
+
+Puis, dans `alx-booking-dupont.css`, partir de `themes/alxcomm.css` : remplacer `.alxb--theme-alxcomm` par `.alxb--theme-dupont` et ajuster les variables (`--alxb-primary`, `--alxb-soft`, `--alxb-radius`, `--alxb-font`…). Un style réutilisable sur plusieurs sites peut aussi être ajouté directement dans `themes/` et dans `ALXB_Front::themes()`.
+
+Police du style ALXCOMM : Averta CY n'est pas incluse, car elle est sous licence. Le site ALXCOMM la déclare déjà dans son thème. Ailleurs, le calendrier utilise la police système.
 
 ## Plusieurs calendriers
 
@@ -92,9 +133,10 @@ add_filter( 'alxb_month_slots', fn( $days, $type, $lieu, $month, $calendar_id ) 
 add_filter( 'alxb_email_client_confirmed', fn( $mail, $booking ) => $mail, 10, 2 ); // sujet + html
 add_action( 'alxb_booking_created', fn( $booking ) => null );
 add_action( 'alxb_status_changed', fn( $booking, $status ) => null, 10, 2 );
+add_filter( 'alxb_themes', fn( $themes ) => $themes );                              // ajouter un style client (voir « Style par client »)
 ```
 
-Styles : toutes les couleurs et polices sont des variables CSS (`--alxb-primary`, `--alxb-accent`, `--alxb-font-title`…) à surcharger dans le thème pour un autre client.
+Styles : toutes les couleurs et polices sont des variables CSS (`--alxb-primary`, `--alxb-accent`, `--alxb-font-title`…). Pour un autre client, créez un style (voir « Style par client ») plutôt que de surcharger les styles de base.
 
 ## Tests réalisés
 

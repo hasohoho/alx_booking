@@ -47,10 +47,14 @@ $alxb_config = array(
 	'lieux'   => $alxb_lieux,
 );
 
+// Style : celui du bloc / shortcode, sinon celui du calendrier (Rendez-vous › Calendriers › Apparence).
+$alxb_theme = ALXB_Front::resolve_theme( sanitize_key( (string) ( $attributes['theme'] ?? '' ) ), $alxb_cal );
+ALXB_Front::enqueue_theme( $alxb_theme );
+
 $alxb_privacy = get_privacy_policy_url();
 $alxb_uid     = wp_unique_id( 'alxb-' );
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'alxb' ) ); // phpcs:ignore ?> data-alxb="<?php echo esc_attr( wp_json_encode( $alxb_config ) ); ?>">
+<div <?php echo get_block_wrapper_attributes( array( 'class' => 'alxb alxb--theme-' . $alxb_theme ) ); // phpcs:ignore ?> data-alxb="<?php echo esc_attr( wp_json_encode( $alxb_config ) ); ?>">
 	<form class="alxb__widget" novalidate>
 		<div class="alxb__col alxb__col--rdv">
 			<h3 class="alxb__step">1. Le rendez-vous</h3>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ALX Booking — Réservation de rendez-vous
  * Description:       Prise de rendez-vous en ligne synchronisée avec Google Agenda, avec validation par le professionnel. Module maison ALXCOMM.
- * Version:           0.2.2
+ * Version:           0.3.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            ALXCOMM
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ALXB_VERSION', '0.2.2' );
+define( 'ALXB_VERSION', '0.3.0' );
 define( 'ALXB_FILE', __FILE__ );
 define( 'ALXB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ALXB_URL', plugin_dir_url( __FILE__ ) );

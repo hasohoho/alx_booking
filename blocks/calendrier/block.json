@@ -9,7 +9,8 @@
 	"keywords": [ "rendez-vous", "réservation", "calendrier", "agenda" ],
 	"textdomain": "alx-booking",
 	"attributes": {
-		"calendarId": { "type": "number", "default": 0 }
+		"calendarId": { "type": "number", "default": 0 },
+		"theme": { "type": "string", "default": "" }
 	},
 	"supports": { "html": false, "align": [ "wide" ], "multiple": true },
 	"editorScript": "file:./editor.js",

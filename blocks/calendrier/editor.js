@@ -4,10 +4,13 @@
 	const { InspectorControls, useBlockProps } = wp.blockEditor;
 	const { PanelBody, SelectControl } = wp.components;
 	const calendars = window.alxbCalendars || [];
+	const themes = window.alxbThemes || [];
 
 	wp.blocks.registerBlockType( 'alx-booking/calendrier', {
 		edit: function ( props ) {
 			const id = props.attributes.calendarId || 0;
+			const theme = props.attributes.theme || '';
+			const sc = '[alx_booking' + ( id ? ' id="' + id + '"' : '' ) + ( theme ? ' theme="' + theme + '"' : '' ) + ']';
 			return el(
 				'div',
 				useBlockProps(),
@@ -24,7 +27,15 @@
 								calendars.map( ( c ) => ( { value: String( c.value ), label: c.label } ) )
 							),
 							onChange: ( v ) => props.setAttributes( { calendarId: parseInt( v, 10 ) || 0 } ),
-							help: id ? 'Équivaut au shortcode [alx_booking id="' + id + '"].' : undefined,
+						} ),
+						el( SelectControl, {
+							label: 'Style',
+							value: theme,
+							options: [ { value: '', label: 'Celui du calendrier' } ].concat(
+								themes.map( ( t ) => ( { value: t.value, label: t.label } ) )
+							),
+							onChange: ( v ) => props.setAttributes( { theme: v } ),
+							help: 'Équivaut au shortcode ' + sc + '.',
 						} )
 					)
 				),
