@@ -1,0 +1,55 @@
+{
+  "id": "exemple-atelier",
+  "name": "Atelier Bois & Lin (exemple)",
+  "locale": "fr-FR",
+  "privacyUrl": "#",
+  "theme": {
+    "font": "'DM Sans', system-ui, sans-serif",
+    "headingFont": "'Fraunces', Georgia, serif",
+    "ink": "#2B1D14",
+    "muted": "#6E5A4B",
+    "faint": "#BFAE9F",
+    "surface": "#FFFAF3",
+    "line": "#EADBC8",
+    "fieldLine": "#D9C5AE",
+    "accent": "#B4532A",
+    "accentInk": "#8A3A18",
+    "accentSoft": "#F7E3D3",
+    "onAccent": "#FFFAF3",
+    "accentDisabled": "#DDA88E",
+    "focusRing": "rgba(180,83,42,.22)",
+    "radius": "6px",
+    "optionRadius": "4px",
+    "fieldRadius": "4px",
+    "pillRadius": "4px",
+    "dayRadius": "4px",
+    "shadow": "8px 8px 0 #2B1D14",
+    "padding": "30px",
+    "labelTracking": ".02em",
+    "labelTransform": "none"
+  },
+  "css": "h3{font-size:18px;font-style:italic;font-weight:600}.card{border:2px solid #2B1D14}",
+  "services": [
+    { "id": "devis", "label": "Visite pour devis", "detail": "45 min · à domicile", "duration": 45 },
+    { "id": "showroom", "label": "Visite de l'atelier", "detail": "1 h · échantillons et finitions", "duration": 60 }
+  ],
+  "places": [
+    { "id": "domicile", "label": "Chez vous" },
+    { "id": "atelier", "label": "À l'atelier" }
+  ],
+  "availability": {
+    "weekdays": [2, 3, 4, 5, 6],
+    "minDelayDays": 3,
+    "horizonMonths": 2,
+    "slots": ["09:00", "11:00", "14:00", "16:00"],
+    "slotsByWeekday": { "6": ["09:00", "11:00"] }
+  },
+  "fields": { "phone": true, "message": true },
+  "texts": {
+    "step1": "Votre projet",
+    "place": "Où ?",
+    "step2": "Quel jour ?",
+    "step3": "À quelle heure ?",
+    "submit": "Réserver la visite"
+  }
+}

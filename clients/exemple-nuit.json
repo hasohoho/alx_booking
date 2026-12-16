@@ -1,0 +1,35 @@
+{
+  "id": "exemple-nuit",
+  "name": "Studio Nuit (exemple, thème sombre)",
+  "locale": "fr-FR",
+  "privacyUrl": "#",
+  "theme": {
+    "font": "'Space Grotesk', system-ui, sans-serif",
+    "headingFont": "'Space Grotesk', system-ui, sans-serif",
+    "ink": "#F2F4F8",
+    "muted": "#A4ADBD",
+    "faint": "#4A5366",
+    "surface": "#141822",
+    "line": "#262C3A",
+    "fieldLine": "#353D50",
+    "accent": "#3DF5B0",
+    "accentInk": "#3DF5B0",
+    "accentSoft": "rgba(61,245,176,.10)",
+    "onAccent": "#06120D",
+    "accentDisabled": "#2A6B55",
+    "focusRing": "rgba(61,245,176,.25)",
+    "radius": "20px",
+    "optionRadius": "12px",
+    "fieldRadius": "10px",
+    "pillRadius": "10px",
+    "dayRadius": "10px",
+    "shadow": "0 0 0 1px rgba(61,245,176,.08), 0 40px 80px -40px rgba(61,245,176,.35)",
+    "padding": "32px"
+  },
+  "services": [
+    { "id": "decouverte", "label": "Appel découverte", "detail": "20 min · gratuit", "duration": 20 },
+    { "id": "atelier", "label": "Atelier stratégie", "detail": "2 h · sur devis", "duration": 120, "slots": ["10:00", "14:00"] }
+  ],
+  "places": [{ "id": "visio", "label": "Visio" }],
+  "availability": { "weekdays": [1, 2, 3, 4], "slots": ["10:00", "11:00", "14:00", "15:00", "16:00", "17:00"] }
+}
