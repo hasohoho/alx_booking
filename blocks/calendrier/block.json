@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alx-booking/calendrier",
+	"title": "Réservation de rendez-vous",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Calendrier de prise de rendez-vous synchronisé avec Google Agenda.",
+	"keywords": [ "rendez-vous", "réservation", "calendrier", "agenda" ],
+	"textdomain": "alx-booking",
+	"attributes": {
+		"calendarId": { "type": "number", "default": 0 }
+	},
+	"supports": { "html": false, "align": [ "wide" ], "multiple": true },
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
